@@ -66,37 +66,53 @@ const deleteUser=(id)=>{
         </thead>
 
         <tbody>
-          {filteredUsers.map((user)=>(
-            <tr key={user.id}>
-              <td>{user.id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-              <td>{user.role}</td>
+  {filteredUsers.map((user) => (
+    <tr key={user.id}>
 
-              <td>
-                <span
-                  className={
-                    user.status === "Active"
-                      ? "status active"
-                      : "status inactive"
-                  }
-                >
-                  {user.status}
-                </span>
-              </td>
+      <td data-label="ID">
+        {user.id}
+      </td>
 
-              <td>
-                <button className="edit-btn-table">Edit</button>
-                <button
-                 className="delete-btn"
-                 onClick={()=>deleteUser(user.id)}
->
-Delete
-</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
+      <td data-label="Name">
+        {user.name}
+      </td>
+
+      <td data-label="Email">
+        {user.email}
+      </td>
+
+      <td data-label="Role">
+        {user.role}
+      </td>
+
+      <td data-label="Status">
+        <span
+          className={
+            user.status === "Active"
+              ? "status active"
+              : "status inactive"
+          }
+        >
+          {user.status}
+        </span>
+      </td>
+
+      <td data-label="Action">
+        <button className="edit-btn-table">
+          Edit
+        </button>
+
+        <button
+          className="delete-btn"
+          onClick={() => deleteUser(user.id)}
+        >
+          Delete
+        </button>
+      </td>
+
+    </tr>
+  ))}
+</tbody>
       </table>
     </div>
   );

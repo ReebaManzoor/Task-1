@@ -8,9 +8,10 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
-function Sidebar() {
+function Sidebar({ menuOpen, setMenuOpen }) {
   return (
-    <div className="sidebar">
+    <>
+<div className={`sidebar ${menuOpen ? "show" : ""}`}>
 
       <div className="logo">
         <div className="logo-mark">A/</div>
@@ -53,6 +54,14 @@ function Sidebar() {
       </div>
 
     </div>
+
+{menuOpen && (
+<div
+className="sidebar-overlay"
+onClick={() => setMenuOpen(false)}
+></div>
+)}
+</>
   );
 }
 

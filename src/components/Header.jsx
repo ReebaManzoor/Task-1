@@ -1,14 +1,31 @@
 import "./Header.css";
 import profile from "../assets/profile.png";
 import DarkModeToggle from "./DarkModeToggle";
-import { FaSearch, FaBell } from "react-icons/fa";
+import {
+FaSearch,
+FaBell,
+FaBars
+} from "react-icons/fa";
 
-function Header({ darkMode, setDarkMode }) {
+function Header({
+darkMode,
+setDarkMode,
+menuOpen,
+setMenuOpen
+}) {
   return (
     <header className="header">
 
       <div className="header-left">
-        <span className="live-pill">
+
+<button
+className="menu-btn"
+onClick={() => setMenuOpen(true)}
+>
+<FaBars />
+</button>
+
+<span className="live-pill">
           <span className="live-dot" />
           LIVE
         </span>

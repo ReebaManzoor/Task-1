@@ -1,11 +1,21 @@
 /* ===========================
-   APP SHELL
+   RESET
 =========================== */
 
 *{
     margin:0;
     padding:0;
+    box-sizing:border-box;
 }
+
+body{
+    overflow-x:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   APP SHELL
+=========================== */
 
 .app{
     display:flex;
@@ -17,21 +27,22 @@
 .main{
     flex:1;
     margin-left:264px;
-    padding:28px 32px 40px;
+    padding:28px;
     min-height:100vh;
-    transition:margin .2s;
+    transition:all .3s ease;
 }
 
 /* ===========================
-   SHARED CARD LOOK
+   COMMON CARD
 =========================== */
 
 .table{
     background:var(--surface);
     margin-bottom:20px;
     padding:20px;
-    border-radius:var(--radius);
+    border-radius:12px;
     border:1px solid var(--line);
+    overflow-x:auto;
 }
 
 .top-bar{
@@ -39,16 +50,50 @@
     justify-content:space-between;
     align-items:center;
     gap:20px;
+    flex-wrap:wrap;
     margin-bottom:20px;
 }
 
 /* ===========================
-   RESPONSIVE
+   LARGE LAPTOP
 =========================== */
 
+@media(max-width:1200px){
+
 @media(max-width:768px){
+
+.main{
+margin-left:0;
+padding:16px;
+}
+
+}
+
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media(max-width:992px){
+
+.main{
+    margin-left:220px;
+    padding:20px;
+}
+
+}
+@media (max-width:768px){
+
+    .app{
+        flex-direction:column;
+    }
+
     .main{
         margin-left:84px;
-        padding:20px 16px 32px;
+        width:calc(100% - 84px);
+        padding:15px;
+        overflow-x:hidden;
     }
+
 }

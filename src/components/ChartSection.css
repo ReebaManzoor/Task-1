@@ -21,15 +21,21 @@
     letter-spacing:.04em;
     font-family:var(--font-body);
 }
-
-/* ==========================
-   RESPONSIVE
-========================== */
-
-@media(max-width:768px){
+@media (max-width:768px){
 
 .charts{
     grid-template-columns:1fr;
 }
 
+.chart-card{
+    width:100%;
+    overflow-x:auto;
 }
+
+canvas{
+    width:100% !important;
+    height:auto !important;
+}
+
+}
+

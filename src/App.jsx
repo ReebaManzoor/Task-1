@@ -10,25 +10,43 @@ import DataTable from "./components/DataTable";
 import Footer from "./components/Footer";
 
 function App() {
-
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Dark Mode
   const [darkMode, setDarkMode] = useState(false);
+
+  // Mobile Sidebar
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className={darkMode ? "app dark" : "app"}>
 
-      <Sidebar />
+      {/* Sidebar */}
+      <Sidebar
+      menuOpen={menuOpen}
+      setMenuOpen={setMenuOpen}
+/>
+      {/* Overlay */}
+      {sidebarOpen && (
+        <div
+          className="overlay"
+          onClick={() => setSidebarOpen(false)}
+        ></div>
+      )}
 
+      {/* Main Content */}
       <div className="main">
 
         <Header
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
+       darkMode={darkMode}
+       setDarkMode={setDarkMode}
+       menuOpen={menuOpen}
+       setMenuOpen={setMenuOpen}
+/>
 
         <StatsCard />
 
-        <ChartSection darkMode={darkMode} />
-        
+        <ChartSection />
+
         <UserProfile />
 
         <DataTable />
