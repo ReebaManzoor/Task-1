@@ -1,0 +1,176 @@
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    background:var(--surface);
+    padding:14px 22px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    margin-bottom:22px;
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+/* Live pulse — the signature motif, echoed in stat cards */
+.live-pill{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:6px 12px 6px 10px;
+    border-radius:20px;
+    background:var(--success-soft);
+    color:var(--success);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.03em;
+    white-space:nowrap;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--success);
+    box-shadow:0 0 0 0 rgba(27,155,103,.5);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(27,155,103,.45); }
+    70%{ box-shadow:0 0 0 7px rgba(27,155,103,0); }
+    100%{ box-shadow:0 0 0 0 rgba(27,155,103,0); }
+}
+
+/* Search Box */
+
+.search-box{
+    display:flex;
+    align-items:center;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    padding:9px 14px;
+    border-radius:9px;
+    width:300px;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    background:transparent;
+    margin-left:10px;
+    width:100%;
+    font-size:14px;
+    font-family:var(--font-body);
+    color:var(--ink);
+}
+
+.search-box input::placeholder{
+    color:var(--muted);
+}
+
+.search-icon{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* Right Side */
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+/* Buttons */
+
+.icon-btn{
+    position:relative;
+    width:40px;
+    height:40px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface-2);
+    cursor:pointer;
+    font-size:16px;
+    color:var(--muted);
+    transition:.15s;
+}
+
+.icon-btn:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+}
+
+.notif-dot{
+    position:absolute;
+    top:8px;
+    right:9px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--signal);
+    border:1.5px solid var(--surface);
+}
+
+/* User */
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding-left:12px;
+    border-left:1px solid var(--line);
+}
+
+.user-info img{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.user-info h4{
+    margin:0;
+    font-size:14.5px;
+    font-family:var(--font-body);
+    font-weight:600;
+    color:var(--ink);
+}
+
+.user-info p{
+    margin:0;
+    font-size:12.5px;
+    color:var(--muted);
+}
+
+/* =======================
+   Responsive
+======================= */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+}
+
+.header-left{
+    justify-content:space-between;
+}
+
+.search-box{
+    width:100%;
+}
+
+.user-info div{
+    display:none;
+}
+
+}

@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+    /* ---- Light surface ---- */
+    --paper:#F2F4F8;
+    --surface:#FFFFFF;
+    --surface-2:#F7F8FB;
+    --line:#E3E6EE;
+    --ink:#161A22;
+    --muted:#6B7280;
+
+    /* ---- Brand ---- */
+    --accent:#3049E0;
+    --accent-ink:#1F32A8;
+    --accent-soft:#E7EAFC;
+    --signal:#E28328;
+    --signal-soft:#FBEBD9;
+    --success:#1B9B67;
+    --success-soft:#DCF3E7;
+    --danger:#DD4B41;
+    --danger-soft:#FBE4E2;
+
+    /* ---- Type ---- */
+    --font-display:'Space Grotesk', 'Inter', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --radius:14px;
+    --shadow:0 1px 2px rgba(20,23,31,.04), 0 8px 20px -12px rgba(20,23,31,.12);
+}
+
+.dark{
+    --paper:#0C0E13;
+    --surface:#151821;
+    --surface-2:#1B1F2A;
+    --line:#262B38;
+    --ink:#F3F4F7;
+    --muted:#8A90A0;
+
+    --accent:#5B72F2;
+    --accent-ink:#AEB9FF;
+    --accent-soft:#1E2340;
+    --signal:#F0A05B;
+    --signal-soft:#3A2C1B;
+    --success:#3BC489;
+    --success-soft:#173226;
+    --danger:#EF6259;
+    --danger-soft:#3A1E1D;
+
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 24px -14px rgba(0,0,0,.5);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:var(--paper);
+    font-family:var(--font-body);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+    font-family:var(--font-display);
+    letter-spacing:-0.01em;
+}
+
+::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#99a0b0;
+    border-radius:10px;
+}
+
+.dark ::-webkit-scrollbar-thumb{
+    background:#3a4152;
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{
+        animation-duration:0.001ms !important;
+        transition-duration:0.001ms !important;
+    }
+}

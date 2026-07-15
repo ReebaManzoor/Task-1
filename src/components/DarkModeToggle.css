@@ -1,0 +1,20 @@
+.dark-toggle{
+    width:40px;
+    height:40px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface-2);
+    color:var(--muted);
+    cursor:pointer;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.15s;
+}
+
+.dark-toggle:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+}
